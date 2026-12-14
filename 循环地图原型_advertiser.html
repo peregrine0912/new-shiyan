@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>循环地图 · 广告投送</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="advertiser">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15"/><path d="M2 21h20"/><path d="M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2.2Z"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.4 8.9 8 11 4.6-2.1 8-5.8 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><path d="m3 11 15-6v14L3 13v-2Z"/><path d="M18 8a3 3 0 0 1 0 6"/><path d="M7 14v4a1.5 1.5 0 0 0 1.5 1.5h1A1.5 1.5 0 0 0 11 18v-2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  </svg>
+
+  <header class="demo-header">
+    <div class="brand">
+      <span class="brand__logo">♻</span>
+      <div>
+        <div class="brand__name">循环地图 <span>原型演示</span></div>
+        <div class="brand__sub">学生项目 · 杭州下沙大学城 · 可点击原型</div>
+      </div>
+    </div>
+    <nav class="quick-nav" aria-label="板块导航">
+      <a href="index.html">首页</a>
+      <a href="user.html">C 端地图</a>
+      <a href="enterprise.html">回收企业</a>
+      <a href="advertiser.html" class="is-active">广告主</a>
+    </nav>
+    <button type="button" class="reset-btn js-reset">重置演示</button>
+  </header>
+
+  <main class="phone-wrap">
+    <div class="phone">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="phone__screen">
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="statusbar__icons">
+            <svg viewBox="0 0 20 12" width="18" height="11"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="13.5" y="0.5" width="2.5" height="11.5" rx="1" fill="currentColor"/></svg>
+            <svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5.5a11 11 0 0 1 16 0"/><path d="M5 8.5a7 7 0 0 1 10 0"/><path d="M8 11.5a3 3 0 0 1 4 0"/><circle cx="10" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 26 12" width="24" height="11"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3" width="15" height="6" rx="1.6" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <!-- ================= 广告主首页 ================= -->
+          <section class="screen is-active" id="screen-advertiser-home" data-screen="advertiser-home">
+            <div class="hub-hero hub-hero--amber">
+              <div class="hub-hero__eyebrow">广告主端</div>
+              <h1 class="hub-hero__title">广告投送</h1>
+              <p class="hub-hero__sub">创建投放计划 · 查看投放数据</p>
+            </div>
+            <div class="section">
+              <div class="section-title">选择功能</div>
+              <button type="button" class="hub-card" data-go="ad-campaigns">
+                <span class="hub-card__icon hub-card__icon--amber"><svg class="icon"><use href="#i-ad"/></svg></span>
+                <span class="hub-card__body">
+                  <strong>投放管理</strong>
+                  <span>查看投放计划，新建或调整广告投放</span>
+                </span>
+                <svg class="icon hub-card__arrow"><use href="#i-chevron"/></svg>
+              </button>
+              <button type="button" class="hub-card" data-go="ad-dashboard">
+                <span class="hub-card__icon hub-card__icon--amber"><svg class="icon"><use href="#i-chart"/></svg></span>
+                <span class="hub-card__body">
+                  <strong>投放数据</strong>
+                  <span>查看曝光、点击、线索与广告位效果</span>
+                </span>
+                <svg class="icon hub-card__arrow"><use href="#i-chevron"/></svg>
+              </button>
+            </div>
+            <div class="section">
+              <div class="card note-card">
+                <strong>演示说明</strong>
+                <p>本页面只展示广告投送模块。素材、预算与数据均为模拟，不产生真实广告投放。</p>
+              </div>
+            </div>
+            <p class="demo-note">原型演示：所有数据为模拟。</p>
+          </section>
+          <section class="screen" id="screen-ad-campaigns" data-screen="ad-campaigns">
+            <div class="navbar">
+              <button type="button" class="icon-btn" data-go="advertiser-home" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+              <span class="navbar__title">广告投放</span>
+              <span class="icon-btn icon-btn--ghost" aria-hidden="true"></span>
+            </div>
+            <div class="section">
+              <div class="ad-summary">
+                <div class="ad-summary__label">本月投放概览（示意）</div>
+                <div class="ad-summary__stats">
+                  <div><strong>128.4k</strong><span>曝光</span></div>
+                  <div><strong>3.1k</strong><span>点击</span></div>
+                  <div><strong>186</strong><span>线索</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="section">
+              <div class="section-title">我的计划 <button type="button" class="btn btn--primary btn--sm" id="newCampaign"><svg class="icon icon--sm"><use href="#i-plus"/></svg>新建投放</button></div>
+              <div class="list" id="campaignList"></div>
+            </div>
+            <p class="demo-note">广告位与数据均为原型示意，不招商、不投放真实广告。</p>
+          </section>
+          <section class="screen" id="screen-ad-create" data-screen="ad-create">
+            <div class="navbar">
+              <button type="button" class="icon-btn" data-back aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+              <span class="navbar__title">新建投放</span>
+              <span class="icon-btn icon-btn--ghost" aria-hidden="true"></span>
+            </div>
+            <form id="adForm" class="section form" novalidate>
+              <div class="field">
+                <label for="adGoal">推广目标</label>
+                <select class="input" id="adGoal" name="goal">
+                  <option>线索收集</option>
+                  <option>品牌曝光</option>
+                  <option>活动引流</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>广告位<span class="req">*</span></label>
+                <div class="slot-list" id="slotList"></div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="adStart">开始日期</label>
+                  <input class="input" id="adStart" type="date" name="start" value="2026-12-16">
+                </div>
+                <div class="field">
+                  <label for="adEnd">结束日期</label>
+                  <input class="input" id="adEnd" type="date" name="end" value="2026-12-31">
+                </div>
+              </div>
+              <div class="field">
+                <label for="adBudget">日预算（元）</label>
+                <input class="input" id="adBudget" type="number" name="budget" min="0" value="300">
+              </div>
+              <div class="field">
+                <label for="adArea">投放区域</label>
+                <select class="input" id="adArea" name="area">
+                  <option>下沙大学城</option>
+                  <option>全校</option>
+                  <option>金沙湖片区</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="adTitle">广告标题<span class="req">*</span></label>
+                <input class="input" id="adTitle" name="title" placeholder="例如：旧衣回收公益计划" maxlength="20">
+              </div>
+              <div class="field">
+                <label for="adCopy">广告文案</label>
+                <textarea class="input" id="adCopy" name="copy" rows="2" placeholder="一句话说明你的推广内容" maxlength="40"></textarea>
+              </div>
+              <div class="field">
+                <label>广告预览</label>
+                <div class="ad-preview" id="adPreview"></div>
+                <p class="hint">投放后广告会展示“广告”标识（示意）。</p>
+              </div>
+              <label class="checkrow">
+                <input type="checkbox" id="adPromise">
+                <span>我承诺广告内容真实合法，特殊行业已取得相应许可，并遵守平台与广告法规要求（演示用）。</span>
+              </label>
+              <button class="btn btn--primary btn--block" type="submit">提交投放申请</button>
+              <p class="demo-note">提交后进入“审核中”示意页面，不产生真实投放。</p>
+            </form>
+          </section>
+          <section class="screen" id="screen-ad-create-success" data-screen="ad-create-success">
+            <div class="success-wrap">
+              <div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+              <h2>投放申请已提交</h2>
+              <p class="success-sub">审核状态：<strong>审核中（示意）</strong></p>
+              <div class="card note-card note-card--center">
+                <p>提交后可在“广告投放”中查看计划状态。本原型不会产生真实广告投放，也不涉及任何费用。</p>
+              </div>
+              <div class="action-row action-row--center">
+                <button type="button" class="btn btn--ghost" data-go="ad-campaigns">返回投放管理</button>
+                <button type="button" class="btn btn--primary" data-go="ad-dashboard">查看投放数据</button>
+              </div>
+            </div>
+          </section>
+          <section class="screen" id="screen-ad-dashboard" data-screen="ad-dashboard">
+            <div class="navbar">
+              <button type="button" class="icon-btn" data-go="advertiser-home" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+              <span class="navbar__title">投放数据</span>
+              <span class="icon-btn icon-btn--ghost" aria-hidden="true"></span>
+            </div>
+            <div class="section">
+              <div class="stat-grid">
+                <div class="stat">
+                  <span class="stat__label">总曝光</span>
+                  <strong class="stat__num">128,400</strong>
+                  <span class="stat__delta">↑ 12.4% 环比</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">总点击</span>
+                  <strong class="stat__num">3,120</strong>
+                  <span class="stat__delta">↑ 8.6% 环比</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">点击率</span>
+                  <strong class="stat__num">2.43%</strong>
+                  <span class="stat__delta stat__delta--muted">示例指标</span>
+                </div>
+                <div class="stat">
+                  <span class="stat__label">线索数</span>
+                  <strong class="stat__num">186</strong>
+                  <span class="stat__delta">↑ 5.2% 环比</span>
+                </div>
+              </div>
+            </div>
+            <div class="section">
+              <div class="section-title">近 7 日曝光趋势</div>
+              <div class="card">
+                <div class="chart" id="adChart"></div>
+              </div>
+            </div>
+            <div class="section">
+              <div class="section-title">广告位效果</div>
+              <div class="card table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr><th>广告位</th><th>曝光</th><th>点击</th><th>点击率</th><th>线索</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>首页横幅</td><td>78,200</td><td>2,010</td><td>2.57%</td><td>124</td></tr>
+                    <tr><td>企业列表信息流</td><td>34,100</td><td>760</td><td>2.23%</td><td>42</td></tr>
+                    <tr><td>网点详情底部</td><td>16,100</td><td>350</td><td>2.17%</td><td>20</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="demo-note">数据为原型模拟，用于展示广告投送模块的呈现方式。</p>
+          </section>
+        </div>
+
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

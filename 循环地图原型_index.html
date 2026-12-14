@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>循环地图 · 三个板块</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15"/><path d="M2 21h20"/><path d="M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2.2Z"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.4 8.9 8 11 4.6-2.1 8-5.8 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><path d="m3 11 15-6v14L3 13v-2Z"/><path d="M18 8a3 3 0 0 1 0 6"/><path d="M7 14v4a1.5 1.5 0 0 0 1.5 1.5h1A1.5 1.5 0 0 0 11 18v-2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  </svg>
+
+  <main class="landing">
+    <header class="landing__header">
+      <div class="brand">
+        <span class="brand__logo">♻</span>
+        <div>
+          <div class="brand__name">循环地图 <span>原型演示</span></div>
+          <div class="brand__sub">杭州下沙大学城 · 学生项目</div>
+        </div>
+      </div>
+      <nav class="quick-nav" aria-label="板块导航">
+        <a href="user.html">C 端地图</a>
+        <a href="enterprise.html">回收企业</a>
+        <a href="advertiser.html">广告主</a>
+      </nav>
+      <span class="landing__tag">路线 A1 · 可点击原型</span>
+    </header>
+
+    <section class="landing__hero">
+      <div class="landing__eyebrow">CAMPUS RECYCLING · 下沙大学城</div>
+      <h1>地图、企业、广告，<br>三个板块分开呈现。</h1>
+      <p>这是路线 A 的可点击原型：不注册小程序、不发布、不采集真实数据。三个板块已经拆成独立页面，请选择要查看的板块。</p>
+      <div class="landing__actions">
+        <a class="btn btn--primary" href="user.html">开始串联体验 <svg class="icon icon--sm"><use href="#i-arrow"/></svg></a>
+        <span class="landing__cta-hint">串联顺序：C 端地图 → 回收企业 → 广告投送</span>
+      </div>
+    </section>
+
+    <section class="module-grid" aria-label="板块选择">
+      <article class="module-card module-card--map">
+        <span class="module-card__step">01</span>
+        <div class="module-card__icon"><svg class="icon"><use href="#i-map"/></svg></div>
+        <h2>C 端地图</h2>
+        <p>网点分布地图、网点详情、回收企业目录与地图筛选。</p>
+        <div class="module-card__links">
+          <a href="user.html" class="module-link module-link--primary">进入地图</a>
+          <a href="user.html#enterprises" class="module-link">企业目录</a>
+        </div>
+      </article>
+      <article class="module-card module-card--enterprise">
+        <span class="module-card__step">02</span>
+        <div class="module-card__icon"><svg class="icon"><use href="#i-building"/></svg></div>
+        <h2>回收企业</h2>
+        <p>企业入驻申请、企业工作台、网点与线索管理。</p>
+        <div class="module-card__links">
+          <a href="enterprise.html" class="module-link module-link--primary">进入企业端</a>
+          <a href="enterprise.html#enterprise-onboarding" class="module-link">企业入驻</a>
+          <a href="enterprise.html#enterprise-dashboard" class="module-link">工作台</a>
+        </div>
+      </article>
+      <article class="module-card module-card--ad">
+        <span class="module-card__step">03</span>
+        <div class="module-card__icon"><svg class="icon"><use href="#i-ad"/></svg></div>
+        <h2>广告投送</h2>
+        <p>投放管理、新建投放、广告预览与投放数据。</p>
+        <div class="module-card__links">
+          <a href="advertiser.html" class="module-link module-link--primary">进入广告主</a>
+          <a href="advertiser.html#ad-campaigns" class="module-link">投放管理</a>
+          <a href="advertiser.html#ad-dashboard" class="module-link">投放数据</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="landing__footer">
+      <p>所有企业、网点、资质、广告数据均为演示用模拟数据，不构成真实服务或认证。</p>
+      <p>正式上线前需完成主体资质、备案与平台类目审核。</p>
+    </footer>
+  </main>
+</body>
+</html>

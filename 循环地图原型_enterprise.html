@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>循环地图 · 回收企业</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="enterprise">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V6l8-3 8 3v15"/><path d="M2 21h20"/><path d="M9 9h1M9 13h1M9 17h1M14 9h1M14 13h1M14 17h1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2.2Z"/></symbol>
+    <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.4 8.9 8 11 4.6-2.1 8-5.8 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-ad" viewBox="0 0 24 24"><path d="m3 11 15-6v14L3 13v-2Z"/><path d="M18 8a3 3 0 0 1 0 6"/><path d="M7 14v4a1.5 1.5 0 0 0 1.5 1.5h1A1.5 1.5 0 0 0 11 18v-2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  </svg>
+
+  <header class="demo-header">
+    <div class="brand">
+      <span class="brand__logo">♻</span>
+      <div>
+        <div class="brand__name">循环地图 <span>原型演示</span></div>
+        <div class="brand__sub">学生项目 · 杭州下沙大学城 · 可点击原型</div>
+      </div>
+    </div>
+    <nav class="quick-nav" aria-label="板块导航">
+      <a href="index.html">首页</a>
+      <a href="user.html">C 端地图</a>
+      <a href="enterprise.html" class="is-active">回收企业</a>
+      <a href="advertiser.html">广告主</a>
+    </nav>
+    <button type="button" class="reset-btn js-reset">重置演示</button>
+  </header>
+
+  <main class="phone-wrap">
+    <div class="phone">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="phone__screen">
+        <div class="statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="statusbar__icons">
+            <svg viewBox="0 0 20 12" width="18" height="11"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="13.5" y="0.5" width="2.5" height="11.5" rx="1" fill="currentColor"/></svg>
+            <svg viewBox="0 0 20 14" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5.5a11 11 0 0 1 16 0"/><path d="M5 8.5a7 7 0 0 1 10 0"/><path d="M8 11.5a3 3 0 0 1 4 0"/><circle cx="10" cy="13" r="1" fill="currentColor" stroke="none"/></svg>
+            <svg viewBox="0 0 26 12" width="24" height="11"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="3" width="15" height="6" rx="1.6" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+          </div>
+        </div>
+
+        <div class="viewport" id="viewport">
+          <!-- ================= 企业首页 ================= -->
+          <section class="screen is-active" id="screen-enterprise-home" data-screen="enterprise-home">
+            <div class="hub-hero">
+              <div class="hub-hero__eyebrow">回收企业端</div>
+              <h1 class="hub-hero__title">企业服务</h1>
+              <p class="hub-hero__sub">杭州下沙大学城 · 回收企业合作入口</p>
+            </div>
+            <div class="section">
+              <div class="section-title">选择功能</div>
+              <button type="button" class="hub-card" data-go="enterprise-onboarding">
+                <span class="hub-card__icon hub-card__icon--blue"><svg class="icon"><use href="#i-building"/></svg></span>
+                <span class="hub-card__body">
+                  <strong>企业入驻</strong>
+                  <span>提交营业执照与再生资源回收经营备案，申请加入平台</span>
+                </span>
+                <svg class="icon hub-card__arrow"><use href="#i-chevron"/></svg>
+              </button>
+              <button type="button" class="hub-card" data-go="enterprise-dashboard">
+                <span class="hub-card__icon"><svg class="icon"><use href="#i-chart"/></svg></span>
+                <span class="hub-card__body">
+                  <strong>企业工作台</strong>
+                  <span>管理服务网点、查看线索与本月回收数据</span>
+                </span>
+                <svg class="icon hub-card__arrow"><use href="#i-chevron"/></svg>
+              </button>
+            </div>
+            <div class="section">
+              <div class="card note-card">
+                <strong>演示说明</strong>
+                <p>本页面只展示回收企业端的企业入驻与工作台。C 端地图与广告投送分别位于独立页面。</p>
+              </div>
+            </div>
+            <p class="demo-note">原型演示：数据为模拟，正式入驻需提交真实资质并通过平台审核。</p>
+          </section>
+          <section class="screen" id="screen-enterprise-onboarding" data-screen="enterprise-onboarding">
+            <div class="navbar">
+              <button type="button" class="icon-btn" data-go="enterprise-home" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+              <span class="navbar__title">回收企业入驻</span>
+              <span class="icon-btn icon-btn--ghost" aria-hidden="true"></span>
+            </div>
+            <div class="section">
+              <div class="steps">
+                <span class="step is-active">1 填写信息</span>
+                <span class="step">2 资质审核</span>
+                <span class="step">3 开通工作台</span>
+              </div>
+            </div>
+            <form id="onboardingForm" class="section form" novalidate>
+              <div class="field">
+                <label for="obName">企业名称<span class="req">*</span></label>
+                <input class="input" id="obName" name="name" placeholder="请输入营业执照上的企业名称" required>
+              </div>
+              <div class="field">
+                <label for="obCredit">统一社会信用代码<span class="req">*</span></label>
+                <input class="input" id="obCredit" name="credit" placeholder="18 位统一社会信用代码（示意）" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="obContact">联系人<span class="req">*</span></label>
+                  <input class="input" id="obContact" name="contact" placeholder="姓名" required>
+                </div>
+                <div class="field">
+                  <label for="obPhone">手机号<span class="req">*</span></label>
+                  <input class="input" id="obPhone" name="phone" placeholder="用于审核联系" inputmode="tel" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="obRegion">所在区域</label>
+                <select class="input" id="obRegion" name="region">
+                  <option>下沙大学城</option>
+                  <option>金沙湖片区</option>
+                  <option>高沙社区</option>
+                  <option>文泽路片区</option>
+                  <option>高教东区</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>回收品类</label>
+                <div class="check-chips">
+                  <label><input type="checkbox" value="家电"><span>家电</span></label>
+                  <label><input type="checkbox" value="纸类"><span>纸类</span></label>
+                  <label><input type="checkbox" value="金属"><span>金属</span></label>
+                  <label><input type="checkbox" value="塑料"><span>塑料</span></label>
+                  <label><input type="checkbox" value="旧衣物"><span>旧衣物</span></label>
+                  <label><input type="checkbox" value="数码"><span>数码</span></label>
+                </div>
+                <p class="hint">至少选择一项（示意）。</p>
+              </div>
+              <div class="field">
+                <label>资质材料</label>
+                <div class="upload-row">
+                  <button type="button" class="upload-box" data-toast="原型演示：不实际上传文件">
+                    <svg class="icon"><use href="#i-upload"/></svg>
+                    <span>营业执照</span>
+                    <small>点击上传（演示）</small>
+                  </button>
+                  <button type="button" class="upload-box" data-toast="原型演示：不实际上传文件">
+                    <svg class="icon"><use href="#i-upload"/></svg>
+                    <span>再生资源回收经营备案</span>
+                    <small>点击上传（演示）</small>
+                  </button>
+                </div>
+                <p class="hint">原型演示不实际上传文件；正式入驻需按平台与主管部门要求提交真实材料。</p>
+              </div>
+              <label class="checkrow">
+                <input type="checkbox" id="obPromise" name="promise">
+                <span>我承诺所填信息与资质真实有效，并已取得相应经营资质，愿承担相应责任（演示用）。</span>
+              </label>
+              <button class="btn btn--primary btn--block" type="submit">提交入驻申请</button>
+              <p class="demo-note">提交后进入“审核中”示意页面，不产生真实审核。</p>
+            </form>
+          </section>
+          <section class="screen" id="screen-enterprise-onboarding-success" data-screen="enterprise-onboarding-success">
+            <div class="success-wrap">
+              <div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+              <h2>申请已提交</h2>
+              <p class="success-sub">审核状态：<strong>审核中（示意）</strong></p>
+              <div class="card timeline">
+                <div class="timeline__item is-done"><span class="timeline__dot"></span><div><strong>提交资料</strong><small>已完成</small></div></div>
+                <div class="timeline__item is-current"><span class="timeline__dot"></span><div><strong>平台初审</strong><small>进行中</small></div></div>
+                <div class="timeline__item"><span class="timeline__dot"></span><div><strong>资质核验</strong><small>待进行</small></div></div>
+                <div class="timeline__item"><span class="timeline__dot"></span><div><strong>开通工作台</strong><small>待进行</small></div></div>
+              </div>
+              <p class="demo-note">实际审核由平台及主管部门按流程办理；正式上线前需完成备案与类目审核。</p>
+              <div class="action-row action-row--center">
+                <button type="button" class="btn btn--ghost" data-go="enterprise-home">返回企业首页</button>
+                <button type="button" class="btn btn--primary" data-go="enterprise-dashboard">预览工作台</button>
+              </div>
+            </div>
+          </section>
+          <section class="screen" id="screen-enterprise-dashboard" data-screen="enterprise-dashboard">
+            <div class="navbar">
+              <button type="button" class="icon-btn" data-go="enterprise-home" aria-label="返回"><svg class="icon"><use href="#i-back"/></svg></button>
+              <span class="navbar__title">企业工作台</span>
+              <span class="icon-btn icon-btn--ghost" aria-hidden="true"></span>
+            </div>
+            <div class="section">
+              <div class="dash-hero">
+                <div class="dash-hero__row">
+                  <div>
+                    <div class="dash-hero__name">绿循环保科技有限公司（示意）</div>
+                    <div class="dash-hero__status"><svg class="icon icon--xs"><use href="#i-shield"/></svg>已备案 · 演示数据</div>
+                  </div>
+                  <span class="pill pill--light">营业中</span>
+                </div>
+                <div class="dash-hero__stats">
+                  <div><strong>3</strong><span>在架网点</span></div>
+                  <div><strong>12</strong><span>今日线索</span></div>
+                  <div><strong>3.2t</strong><span>本月回收量</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="section">
+              <div class="section-title">我的网点 <button type="button" class="link-btn" data-toast="原型演示：新增网点">+ 新增</button></div>
+              <div class="card list-card" id="dashOutlets"></div>
+            </div>
+            <div class="section">
+              <div class="section-title">最新线索</div>
+              <div class="card list-card" id="dashLeads"></div>
+            </div>
+            <p class="demo-note">原型演示：数据为模拟，不产生真实派单或交易。</p>
+          </section>
+        </div>
+
+        <div class="homebar" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
